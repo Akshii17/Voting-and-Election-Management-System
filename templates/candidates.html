@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Know Your Candidate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/candidates.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Header Section -->
+            <div class="page-header">
+                <div class="golden-line"></div>
+                <h1 class="page-title">Know Your Candidate</h1>
+                <p class="page-subtitle">Comprehensive candidate information for informed voting decisions</p>
+                <div class="golden-line"></div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCandidates">847</span>
+                    <span class="stat-label">Total Candidates</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="approvedCandidates">723</span>
+                    <span class="stat-label">Elections</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pendingCandidates">89</span>
+                    <span class="stat-label">Parties</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="constituencies">156</span>
+                    <span class="stat-label">Constituencies</span>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-container">
+                    <div class="filter-group">
+                        <label class="form-label" for="electionFilter">Filter by Election</label>
+                        <select id="electionFilter" class="form-select" onchange="filterCandidates()">
+                            <option value="">All Elections</option>
+                            <option value="municipal-mumbai">Municipal Corporation - Mumbai</option>
+                            <option value="state-karnataka">State Assembly - Karnataka</option>
+                            <option value="loksabha-delhi">Lok Sabha - Delhi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="constituencyFilter">Filter by Constituency</label>
+                        <select id="constituencyFilter" class="form-select" onchange="filterCandidates()">
+                            <option value="">All Constituencies</option>
+                            <option value="ward1">Ward 1 - Colaba</option>
+                            <option value="ward2">Ward 2 - Fort</option>
+                            <option value="bangalore-south">Bangalore South</option>
+                            <option value="new-delhi">New Delhi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="partyFilter">Filter by Party</label>
+                        <select id="partyFilter" class="form-select" onchange="filterCandidates()">
+                            <option value="">All Parties</option>
+                            <option value="BJP">Bharatiya Janata Party (BJP)</option>
+                            <option value="INC">Indian National Congress (INC)</option>
+                            <option value="AAP">Aam Aadmi Party (AAP)</option>
+                            <option value="SS">Shiv Sena</option>
+                            <option value="NCP">Nationalist Congress Party (NCP)</option>
+                            <option value="IND">Independent</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label" for="searchCandidate">Search Candidate</label>
+                        <input type="text" id="searchCandidate" class="form-input" 
+                               placeholder="Search by name..." onkeyup="filterCandidates()">
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-outline" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- View Toggle -->
+            <div class="view-toggle">
+                <button class="view-btn active" onclick="setView('grid')" id="gridViewBtn">
+                    <i class="fas fa-th-large"></i> Grid View
+                </button>
+                <button class="view-btn" onclick="setView('list')" id="listViewBtn">
+                    <i class="fas fa-list"></i> List View
+                </button>
+            </div>
+
+            <!-- Candidates Grid -->
+            <div class="candidates-grid" id="candidatesGrid">
+                <!-- Candidates will be populated here -->
+            </div>
+
+            <!-- Candidate Details Modal -->
+            <div class="modal-overlay" id="candidateModal">
+                <div class="modal large-modal">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Candidate Details</h3>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div id="candidateDetailsContent">
+                        <!-- Candidate details will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/candidates.js') }}"></script>
+</body>
+</html>

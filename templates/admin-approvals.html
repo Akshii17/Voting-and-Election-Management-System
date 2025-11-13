@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Manage Approvals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-approvals.css') }}`">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">Admin User</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Portal</h3>
+            <p>System Management</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/admin-dashboard" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/admin-approvals" class="menu-item active">
+                <i class="fas fa-clipboard-check"></i> Manage Approvals
+            </a>
+            <a href="/admin-elections" class="menu-item">
+                <i class="fas fa-calendar-alt"></i> Manage Elections
+            </a>
+            <a href="/admin-results" class="menu-item">
+                <i class="fas fa-chart-line"></i> Manage Results
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Manage Approvals</h1>
+                <p class="page-subtitle">Review and approve voter and candidate registrations</p>
+            </div>
+
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingVoters">12</div>
+                    <div class="stat-label">PENDING VOTERS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingCandidates">5</div>
+                    <div class="stat-label">PENDING CANDIDATES</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="approvedToday">8</div>
+                    <div class="stat-label">APPROVED TODAY</div>
+                </div>
+            </div>
+
+            <!-- Selection Options -->
+            <div class="section-box">
+                <h2 class="section-title">Approval Options</h2>
+                <p class="section-subtitle">Choose what you want to manage</p>
+                <div class="golden-line-thin"></div>
+
+                <div class="options-grid">
+                    <button class="option-card" onclick="showVoterApprovals()">
+                        <i class="fas fa-user-check option-icon"></i>
+                        <h3 class="option-title">Approve Voters</h3>
+                        <p class="option-desc">Review and approve pending voter registrations</p>
+                    </button>
+
+                    <button class="option-card" onclick="showCandidateApprovals()">
+                        <i class="fas fa-user-tie option-icon"></i>
+                        <h3 class="option-title">Approve Candidates</h3>
+                        <p class="option-desc">Review and approve pending candidate applications</p>
+                    </button>
+
+                    <button class="option-card" onclick="showVotersList()">
+                        <i class="fas fa-list-ul option-icon"></i>
+                        <h3 class="option-title">View Voter List</h3>
+                        <p class="option-desc">View all approved voters by constituency</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Voter Approvals Section -->
+            <div class="approvals-section" id="voterApprovalsSection" style="display: none;">
+                <div class="section-box">
+                    <h2 class="section-title">Voter Approvals</h2>
+                    <p class="section-subtitle">Review pending voter registrations</p>
+                    <div class="golden-line-thin"></div>
+
+                    <div class="approvals-grid" id="voterApprovalsList">
+                        <!-- Voter approvals will be populated here -->
+                    </div>
+
+                    <div class="back-btn-container">
+                        <button class="btn-secondary" onclick="backToOptions()">
+                            <i class="fas fa-arrow-left"></i> Back to Options
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidate Approvals Section -->
+            <div class="approvals-section" id="candidateApprovalsSection" style="display: none;">
+                <div class="section-box">
+                    <h2 class="section-title">Candidate Approvals</h2>
+                    <p class="section-subtitle">Review pending candidate applications</p>
+                    <div class="golden-line-thin"></div>
+
+                    <div class="approvals-grid" id="candidateApprovalsList">
+                        <!-- Candidate approvals will be populated here -->
+                    </div>
+
+                    <div class="back-btn-container">
+                        <button class="btn-secondary" onclick="backToOptions()">
+                            <i class="fas fa-arrow-left"></i> Back to Options
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Voters List Modal -->
+    <div class="modal-overlay" id="votersListModal">
+        <div class="modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Approved Voters List</h3>
+                <button class="modal-close" onclick="closeVotersListModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="filter-row">
+                    <div class="form-group">
+                        <label class="form-label">Filter by Constituency</label>
+                        <select id="constituencyFilter" class="form-select" onchange="filterVotersList()">
+                            <option value="">All Constituencies</option>
+                            <option value="constituency1">Mumbai North - 1</option>
+                            <option value="constituency2">Mumbai South - 2</option>
+                            <option value="constituency3">Delhi Central - 3</option>
+                            <option value="constituency4">Bangalore East - 4</option>
+                            <option value="constituency5">Chennai South - 5</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="voters-list-container">
+                    <table class="voters-table">
+                        <thead>
+                            <tr>
+                                <th>Voter ID</th>
+                                <th>Name</th>
+                                <th>Constituency</th>
+                            </tr>
+                        </thead>
+                        <tbody id="votersListBody">
+                            <!-- Voters list will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="downloadVotersList()">
+                        <i class="fas fa-download"></i> Download List
+                    </button>
+                    <button class="btn-secondary" onclick="closeVotersListModal()">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin-approvals.js') }}"></script>
+</body>
+</html>

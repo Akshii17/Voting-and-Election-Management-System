@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Election Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="golden-line"></div>
+                <h1 class="page-title">Election Results</h1>
+                <p class="page-subtitle">Comprehensive candidate information for informed voting decisions</p>
+                <div class="golden-line"></div>
+            </div>
+
+            <!-- Election Selector -->
+            <div class="select-section">
+                <label class="select-label">Select Election:</label>
+                <select id="electionSelect" class="election-select" onchange="loadElectionResults()">
+                    <option value="karnataka-2025">Karnataka Municipal Elections 2025</option>
+                    <option value="mumbai-2024">Mumbai Municipal Corporation Election 2024</option>
+                    <option value="chennai-2024">Chennai Corporation Election 2024</option>
+                    <option value="pune-2024">Pune Municipal Corporation Election 2024</option>
+                </select>
+            </div>
+
+            <!-- Election Info Card -->
+            <div class="election-info-card">
+                <h2 class="election-title" id="electionTitle">Karnataka Municipal Elections 2025</h2>
+                <p class="election-date">Election Date: <span id="electionDate">January 15, 2025</span></p>
+                
+                <!-- Statistics Grid -->
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value gold" id="totalVotes">45,678</div>
+                        <div class="stat-label">Total Votes Cast</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="eligibleVoters">62,000</div>
+                        <div class="stat-label">Eligible Voters</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value gold" id="turnout">73.67%</div>
+                        <div class="stat-label">Voter Turnout</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="candidates">4</div>
+                        <div class="stat-label">Candidates</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidate Performance -->
+            <div class="section-card">
+                <h2 class="section-title">Candidate Performance</h2>
+                <div class="table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Candidate</th>
+                                <th>Party</th>
+                                <th>Votes</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidateTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-row">
+                <div class="chart-card">
+                    <h2 class="chart-title">Votes by Candidate</h2>
+                    <canvas id="votesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h2 class="chart-title">Party-wise Vote Share</h2>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Party-wise Vote Distribution -->
+            <div class="section-card">
+                <h2 class="section-title">Party-wise Vote Distribution</h2>
+                <div class="party-bars" id="partyBars">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+</body>
+</html>

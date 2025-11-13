@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Manage Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-results.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">Admin User</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Portal</h3>
+            <p>System Management</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/admin-dashboard" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/admin-approvals" class="menu-item active">
+                <i class="fas fa-clipboard-check"></i> Manage Approvals
+            </a>
+            <a href="/admin-elections" class="menu-item">
+                <i class="fas fa-calendar-alt"></i> Manage Elections
+            </a>
+            <a href="/admin-results" class="menu-item">
+                <i class="fas fa-chart-line"></i> Manage Results
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Manage Results</h1>
+                <p class="page-subtitle">Enter and manage election results</p>
+            </div>
+
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalResults">2</div>
+                    <div class="stat-label">TOTAL RESULTS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="publishedResults">1</div>
+                    <div class="stat-label">PUBLISHED</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="draftResults">1</div>
+                    <div class="stat-label">DRAFTS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVotesCast">1247</div>
+                    <div class="stat-label">TOTAL VOTES</div>
+                </div>
+            </div>
+
+            <!-- Election Selector -->
+            <div class="section-box">
+                <h2 class="section-title">Select Election</h2>
+                <p class="section-subtitle">Choose an election to enter or update results</p>
+                <div class="golden-line-thin"></div>
+
+                <div class="form-group">
+                    <label class="form-label">Election:</label>
+                    <select id="electionSelect" class="form-select" onchange="loadElectionData()">
+                        <option value="">-- Select an Election --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Results Entry Section -->
+            <div class="section-box" id="resultsEntrySection" style="display: none;">
+                <h2 class="section-title">Enter Results</h2>
+                <p class="section-subtitle" id="selectedElectionTitle">Election Results Entry</p>
+                <div class="golden-line-thin"></div>
+
+                <!-- Candidate Selection -->
+                <div class="candidate-entry-container" id="candidateEntries">
+                    <!-- Candidate entries will be added here -->
+                </div>
+
+                <div class="add-candidate-btn-container">
+                    <button class="btn-add-candidate" onclick="addCandidateEntry()">
+                        <i class="fas fa-plus"></i> Add Another Candidate
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="result-actions">
+                    <button class="btn-primary" onclick="saveResults()">
+                        <i class="fas fa-save"></i> Save Results
+                    </button>
+                    <button class="btn-publish" onclick="publishResults()">
+                        <i class="fas fa-check-circle"></i> Publish Results
+                    </button>
+                    <button class="btn-secondary" onclick="resetForm()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin-results.js') }}"></script>
+</body>
+</html>

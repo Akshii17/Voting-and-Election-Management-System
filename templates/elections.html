@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Upcoming Elections</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/elections.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Header Section -->
+            <div class="page-header">
+                <div class="golden-line"></div>
+                <h1 class="page-title">Upcoming Elections</h1>
+                <p class="page-subtitle">View elections, candidates, and polling booths</p>
+                <div class="golden-line"></div>
+            </div>
+
+
+            <!-- Election Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalElections">8</span>
+                    <span class="stat-label">Total Elections</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="upcomingElections">3</span>
+                    <span class="stat-label">Upcoming</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="ongoingElections">0</span>
+                    <span class="stat-label">Ongoing</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completedElections">5</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label class="form-label" for="statusFilter">Filter by Status</label>
+                    <select id="statusFilter" class="form-select" onchange="filterElections()">
+                        <option value="">All Elections</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="form-label" for="typeFilter">Filter by Type</label>
+                    <select id="typeFilter" class="form-select" onchange="filterElections()">
+                        <option value="">All Types</option>
+                        <option value="municipal">Municipal</option>
+                        <option value="state">State Assembly</option>
+                        <option value="national">Lok Sabha</option>
+                        <option value="local">Local Body</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="form-label" for="searchElection">Search Elections</label>
+                    <input type="text" id="searchElection" class="form-input" 
+                           placeholder="Search by name or location..." onkeyup="filterElections()">
+                </div>
+            </div>
+
+            <!-- Elections Grid -->
+            <div class="elections-grid" id="electionsGrid">
+                <!-- Elections will be populated here -->
+            </div>
+
+
+            <!-- Election Details Modal -->
+            <div class="modal-overlay" id="electionDetailsModal">
+                <div class="modal large-modal">
+                    <div class="modal-header">
+                        <h3 class="modal-title" id="detailsModalTitle">Election Details</h3>
+                        <button class="modal-close" onclick="closeDetailsModal()">&times;</button>
+                    </div>
+                    <div id="electionDetailsContent">
+                        <!-- Election details will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polling Booth Location Modal -->
+            <div class="modal-overlay" id="locationModal">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Find Your Polling Booth</h3>
+                        <button class="modal-close" onclick="closeLocationModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label class="form-label" for="voterIdInput">Enter Your Voter ID *</label>
+                            <input type="text" id="voterIdInput" class="form-input" 
+                                   placeholder="e.g., VTR001" required>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="searchPollingBooth()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+
+                        <div id="locationResult" style="display: none; margin-top: 1.5rem;">
+                            <div style="background: rgba(212, 175, 55, 0.1); border: 2px solid #D4AF37; padding: 1.5rem;">
+                                <h4 style="color: #1C1C1C; font-size: 1.2rem; margin-bottom: 1rem; font-weight: 700;">
+                                    Voter Information
+                                </h4>
+                                <div style="margin-bottom: 0.75rem;">
+                                    <span style="color: #654321; font-weight: 600; display: inline-block; width: 150px;">Voter ID:</span>
+                                    <span id="displayVoterId" style="color: #1C1C1C;"></span>
+                                </div>
+                                <div style="margin-bottom: 0.75rem;">
+                                    <span style="color: #654321; font-weight: 600; display: inline-block; width: 150px;">Name:</span>
+                                    <span id="displayVoterName" style="color: #1C1C1C;"></span>
+                                </div>
+                                <div>
+                                    <span style="color: #654321; font-weight: 600; display: inline-block; width: 150px;">Polling Booth:</span>
+                                    <span id="displayPollingBooth" style="color: #1C1C1C; font-weight: 600;"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="locationError" style="display: none; margin-top: 1.5rem;">
+                            <div style="background: rgba(139, 0, 0, 0.1); border: 2px solid #8B0000; padding: 1rem; text-align: center;">
+                                <i class="fas fa-exclamation-circle" style="color: #8B0000; font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                <p style="color: #8B0000; font-weight: 600;">Voter ID not found. Please check and try again.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/elections.js') }}"></script>
+</body>
+</html>

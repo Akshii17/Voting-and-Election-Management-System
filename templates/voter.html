@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Voter Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/voter.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Voter Registration</h1>
+                <p class="page-subtitle">Register as a new voter or update your existing details</p>
+            </div>
+
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Selection Screen -->
+            <div class="selection-screen" id="selectionScreen">
+                <div class="selection-box">
+                    <h2 class="selection-title">Choose an Option</h2>
+                    <p class="selection-subtitle">Select what you would like to do</p>
+                    <div class="golden-line-thin"></div>
+
+                    <div class="selection-grid">
+                        <button class="selection-card" onclick="showAddVoterForm()">
+                            <i class="fas fa-user-plus selection-icon"></i>
+                            <h3 class="selection-card-title">Add Voter</h3>
+                            <p class="selection-card-desc">Register as a new voter in the system</p>
+                        </button>
+
+                        <button class="selection-card" onclick="showUpdateVoterForm()">
+                            <i class="fas fa-user-edit selection-icon"></i>
+                            <h3 class="selection-card-title">Update Voter Details</h3>
+                            <p class="selection-card-desc">Update your existing voter information</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Voter Form -->
+            <div class="form-section" id="addVoterSection" style="display: none;">
+                <div class="section-box">
+                    <h2 class="section-title">Add New Voter</h2>
+                    <p class="section-subtitle">Register as a new voter - Fill all required information</p>
+                    <div class="golden-line-thin"></div>
+
+                    <form id="addVoterForm" onsubmit="submitAddVoter(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="age">Age *</label>
+                                <input type="number" id="age" name="age" class="form-input" min="18" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="gender">Gender *</label>
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="idNumber">ID Number (Aadhaar) *</label>
+                                <input type="text" id="idNumber" name="idNumber" class="form-input" 
+                                       pattern="[0-9]{12}" title="12-digit Aadhaar number" placeholder="Enter 12-digit Aadhaar" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="phoneNumber">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" 
+                                       pattern="[0-9]{10}" title="10-digit phone number" placeholder="Enter 10-digit phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your.email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="constituency">Constituency *</label>
+                            <select id="constituency" name="constituency" class="form-select" required>
+                                <option value="">Select Constituency</option>
+                                <option value="constituency1">Mumbai North - 1</option>
+                                <option value="constituency2">Mumbai South - 2</option>
+                                <option value="constituency3">Delhi Central - 3</option>
+                                <option value="constituency4">Bangalore East - 4</option>
+                                <option value="constituency5">Chennai South - 5</option>
+                                <option value="constituency6">Kolkata North - 6</option>
+                                <option value="constituency7">Hyderabad West - 7</option>
+                                <option value="constituency8">Pune Central - 8</option>
+                                <option value="constituency9">Ahmedabad East - 9</option>
+                                <option value="constituency10">Jaipur North - 10</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="address">Complete Address *</label>
+                            <textarea id="address" name="address" class="form-textarea" rows="3" 
+                                      placeholder="House/Flat No., Street, Area, City, State - PIN Code" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="state">State *</label>
+                                <select id="state" name="state" class="form-select" required>
+                                    <option value="">Select State</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="tamilnadu">Tamil Nadu</option>
+                                    <option value="westbengal">West Bengal</option>
+                                    <option value="telangana">Telangana</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="uttarpradesh">Uttar Pradesh</option>
+                                    <option value="madhyapradesh">Madhya Pradesh</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="pinCode">PIN Code *</label>
+                                <input type="text" id="pinCode" name="pinCode" class="form-input" 
+                                       pattern="[0-9]{6}" title="6-digit PIN code" placeholder="Enter 6-digit PIN" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="documents">Upload Documents</label>
+                            <input type="file" id="documents" name="documents" class="form-input" 
+                                   accept=".pdf,.jpg,.jpeg,.png" multiple>
+                            <small style="color: #654321; font-size: 0.85rem;">
+                                Accepted: ID Proof, Address Proof, Age Proof (PDF, JPG, PNG - Max 5MB each)
+                            </small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Register Voter
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="backToSelection()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Update Voter Form -->
+            <div class="form-section" id="updateVoterSection" style="display: none;">
+                <div class="section-box">
+                    <h2 class="section-title">Update Voter Details</h2>
+                    <p class="section-subtitle">Enter your Voter ID to update your information</p>
+                    <div class="golden-line-thin"></div>
+
+                    <!-- Search Voter ID -->
+                    <div class="search-voter-box" id="searchVoterBox">
+                        <div class="form-group">
+                            <label class="form-label" for="searchVoterId">Enter Your Voter ID *</label>
+                            <div class="search-input-group">
+                                <input type="text" id="searchVoterId" class="form-input" 
+                                       placeholder="e.g., VTR001, VTR002" required>
+                                <button type="button" class="btn-search" onclick="searchVoter()">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                            </div>
+                            <small style="color: #654321; font-size: 0.85rem;">
+                                Your Voter ID was provided when you registered
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Update Form (shown after search) -->
+                    <form id="updateVoterForm" style="display: none;" onsubmit="submitUpdateVoter(event)">
+                        <input type="hidden" id="updateVoterId" name="voterId">
+                        
+                        <div class="info-message">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Update the fields you want to change and click Update</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="updateFirstName">First Name *</label>
+                                <input type="text" id="updateFirstName" name="firstName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="updateLastName">Last Name *</label>
+                                <input type="text" id="updateLastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="updateAge">Age *</label>
+                                <input type="number" id="updateAge" name="age" class="form-input" min="18" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="updateGender">Gender *</label>
+                                <select id="updateGender" name="gender" class="form-select" required>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="updatePhone">Phone Number *</label>
+                                <input type="tel" id="updatePhone" name="phoneNumber" class="form-input" 
+                                       pattern="[0-9]{10}" title="10-digit phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="updateEmail">Email Address</label>
+                                <input type="email" id="updateEmail" name="email" class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="updateConstituency">Constituency *</label>
+                            <select id="updateConstituency" name="constituency" class="form-select" required>
+                                <option value="constituency1">Mumbai North - 1</option>
+                                <option value="constituency2">Mumbai South - 2</option>
+                                <option value="constituency3">Delhi Central - 3</option>
+                                <option value="constituency4">Bangalore East - 4</option>
+                                <option value="constituency5">Chennai South - 5</option>
+                                <option value="constituency6">Kolkata North - 6</option>
+                                <option value="constituency7">Hyderabad West - 7</option>
+                                <option value="constituency8">Pune Central - 8</option>
+                                <option value="constituency9">Ahmedabad East - 9</option>
+                                <option value="constituency10">Jaipur North - 10</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="updateAddress">Complete Address *</label>
+                            <textarea id="updateAddress" name="address" class="form-textarea" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="updateState">State *</label>
+                                <select id="updateState" name="state" class="form-select" required>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="tamilnadu">Tamil Nadu</option>
+                                    <option value="westbengal">West Bengal</option>
+                                    <option value="telangana">Telangana</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                    <option value="uttarpradesh">Uttar Pradesh</option>
+                                    <option value="madhyapradesh">Madhya Pradesh</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="updatePinCode">PIN Code *</label>
+                                <input type="text" id="updatePinCode" name="pinCode" class="form-input" 
+                                       pattern="[0-9]{6}" title="6-digit PIN code" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Update Details
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="backToSelection()">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="back-btn-container" id="backBtnBeforeSearch">
+                        <button type="button" class="btn-secondary" onclick="backToSelection()">
+                            <i class="fas fa-arrow-left"></i> Back to Options
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/voter.js') }}"></script>
+
+</body>
+</html>

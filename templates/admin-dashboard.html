@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">Admin User</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Portal</h3>
+            <p>System Management</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/admin-dashboard" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/admin-approvals" class="menu-item active">
+                <i class="fas fa-clipboard-check"></i> Manage Approvals
+            </a>
+            <a href="/admin-elections" class="menu-item">
+                <i class="fas fa-calendar-alt"></i> Manage Elections
+            </a>
+            <a href="/admin-results" class="menu-item">
+                <i class="fas fa-chart-line"></i> Manage Results
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Welcome to VoteSecure Dashboard</h1>
+                <p class="page-subtitle">Comprehensive Election Management System</p>
+            </div>
+
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalVoters">0</div>
+                    <div class="stat-label">TOTAL VOTERS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCandidates">0</div>
+                    <div class="stat-label">TOTAL CANDIDATES</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="upcomingElections">0</div>
+                    <div class="stat-label">UPCOMING ELECTIONS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedElections">0</div>
+                    <div class="stat-label">COMPLETED ELECTIONS</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-box">
+                <h2 class="section-title">Quick Actions</h2>
+                <p class="section-subtitle">Manage elections efficiently</p>
+                <div class="golden-line-thin"></div>
+
+                <div class="actions-grid">
+                    <a href="/admin-approvals" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3 class="action-title">Approve Registrations</h3>
+                        <p class="action-description">Review voter & candidate applications</p>
+                    </a>
+
+                    <a href="/admin-elections" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-plus"></i>
+                        </div>
+                        <h3 class="action-title">Create Election</h3>
+                        <p class="action-description">Add new elections to the system</p>
+                    </a>
+
+                    <a href="/admin-elections" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="action-title">View Elections</h3>
+                        <p class="action-description">Manage upcoming elections</p>
+                    </a>
+
+                    <a href="/admin-results" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="action-title">View Results</h3>
+                        <p class="action-description">Check election outcomes</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- System Information -->
+            <div class="section-box">
+                <h2 class="section-title">System Guidelines & Usage</h2>
+                <p class="section-subtitle">Essential information for administrators</p>
+                <div class="golden-line-thin"></div>
+
+                <div class="info-box">
+                    <div class="info-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Admin Responsibilities</span>
+                    </div>
+
+                    <div class="info-content">
+                        <p><strong>Voter Approvals:</strong> Review and approve voter registration applications ensuring all required documents are valid</p>
+                        
+                        <p><strong>Candidate Approvals:</strong> Verify candidate eligibility, party affiliation, and required documentation before approval</p>
+                        
+                        <p><strong>Election Management:</strong> Create, edit, and manage elections with accurate dates, locations, and seat allocations</p>
+                        
+                        <p><strong>Results Entry:</strong> Enter official vote counts after election completion and publish results to the public</p>
+                        
+                        <p><strong>Data Integrity:</strong> Ensure all data entered is accurate and verified before publishing to maintain system credibility</p>
+                        
+                        <p><strong>Security:</strong> Maintain confidentiality of voter information and election data - do not share admin credentials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+/* Results Page - Clean Minimalist Design */
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    color: #1C1C1C;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: #654321;
+    font-size: 1.1rem;
+}
+
+/* Golden Lines */
+.golden-line {
+    width: 100%;
+    height: 4px;
+    background: #D4AF37;
+    margin: 1.5rem 0;
+}
+
+/* Election Selector Section */
+.select-section {
+    background: #F8F6F0;
+    border: 2px solid #8B4513;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.select-label {
+    display: block;
+    color: #654321;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.election-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #FFFFFF;
+    border: 2px solid #D2B48C;
+    color: #654321;
+    font-family: 'Tinos', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.election-select:hover,
+.election-select:focus {
+    border-color: #D4AF37;
+    outline: none;
+}
+
+/* Election Info Card */
+.election-info-card {
+    background: #F8F6F0;
+    border: 2px solid #8B4513;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.election-title {
+    color: #654321;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.election-date {
+    color: #8B4513;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+}
+
+.election-date span {
+    font-weight: 600;
+}
+
+/* Statistics Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.stat-box {
+    background: #FFFFFF;
+    border: 2px solid #D2B48C;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.stat-value {
+    color: #654321;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value.gold {
+    color: #D4AF37;
+}
+
+.stat-label {
+    color: #8B4513;
+    font-size: 0.9rem;
+}
+
+/* Section Cards */
+.section-card {
+    background: #F8F6F0;
+    border: 2px solid #8B4513;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: #654321;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* Results Table */
+.table-container {
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.results-table thead {
+    background: #F8F6F0;
+    border-bottom: 2px solid #D2B48C;
+}
+
+.results-table th {
+    padding: 1rem;
+    text-align: left;
+    color: #654321;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.results-table td {
+    padding: 1rem;
+    color: #654321;
+    border-bottom: 1px solid #F0E6D2;
+}
+
+.results-table tbody tr:hover {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.results-table tbody tr:first-child {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.rank-cell {
+    font-weight: 700;
+    color: #D4AF37;
+}
+
+.rank-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    text-align: center;
+    line-height: 24px;
+    margin-right: 0.5rem;
+}
+
+.percentage-cell {
+    color: #D4AF37;
+    font-weight: 600;
+}
+
+/* Charts Section */
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card {
+    background: #F8F6F0;
+    border: 2px solid #8B4513;
+    padding: 2rem;
+}
+
+.chart-title {
+    color: #654321;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+/* Party-wise Bars */
+.party-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.party-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.party-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.party-name {
+    color: #654321;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.party-votes {
+    color: #8B4513;
+    font-size: 0.9rem;
+}
+
+.bar-container {
+    width: 100%;
+    height: 30px;
+    background: #FFFFFF;
+    border: 1px solid #D2B48C;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #D4AF37;
+    transition: width 0.6s ease;
+    position: relative;
+}
+
+.bar-fill.democratic {
+    background: #D4AF37;
+}
+
+.bar-fill.progressive {
+    background: #8B6914;
+}
+
+.bar-fill.national {
+    background: #B8941F;
+}
+
+.bar-fill.other {
+    background: #DEB887;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+    
+    .results-table {
+        font-size: 0.85rem;
+    }
+    
+    .results-table th,
+    .results-table td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .select-section,
+    .election-info-card,
+    .section-card,
+    .chart-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .election-title {
+        font-size: 1.2rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .results-table {
+        font-size: 0.75rem;
+    }
+    
+    .results-table th,
+    .results-table td {
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .chart-title {
+        font-size: 1rem;
+    }
+    
+    .select-section,
+    .election-info-card,
+    .section-card,
+    .chart-card {
+        padding: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 1rem;
+    }
+    
+    .section-card,
+    .chart-card,
+    .election-info-card {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+    }
+    
+    .results-table {
+        page-break-inside: auto;
+    }
+    
+    .results-table tr {
+        page-break-inside: avoid;
+    }
+}

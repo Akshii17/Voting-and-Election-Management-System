@@ -1,0 +1,388 @@
+/* Voter Registration specific styles */
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    color: #1C1C1C;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: #654321;
+    font-size: 1.1rem;
+}
+
+/* Golden Lines */
+.golden-line {
+    width: 100%;
+    height: 4px;
+    background: #D4AF37;
+    margin: 1.5rem 0;
+}
+
+/* Selection Screen */
+.selection-screen {
+    margin: 2rem 0;
+}
+
+.selection-box {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.selection-title {
+    color: #1C1C1C;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.selection-subtitle {
+    color: #654321;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.golden-line-thin {
+    width: 100%;
+    height: 2px;
+    background: #D4AF37;
+    margin: 1.5rem 0;
+}
+
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.selection-card {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.selection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: #D4AF37;
+}
+
+.selection-icon {
+    font-size: 4rem;
+    color: #D4AF37;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.selection-card-title {
+    color: #1C1C1C;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.selection-card-desc {
+    color: #654321;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Form Section */
+.form-section {
+    margin: 2rem 0;
+}
+
+.section-box {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 2rem;
+}
+
+.section-title {
+    color: #1C1C1C;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    color: #654321;
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+
+/* Form Elements - Use shared styles but override where needed */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1C1C1C;
+    font-size: 0.9rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #654321;
+    border-radius: 0;
+    font-size: 1rem;
+    font-family: 'Tinos', serif;
+    background: #F8F6F0;
+    color: #1C1C1C;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #8B4513;
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+/* Search Voter Box */
+.search-voter-box {
+    background: rgba(212, 175, 55, 0.05);
+    border: 2px solid #D4AF37;
+    padding: 2rem;
+    margin-top: 1.5rem;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.search-input-group .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.btn-search {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #654321;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Tinos', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #D4AF37;
+    color: #1C1C1C;
+    white-space: nowrap;
+}
+
+.btn-search:hover {
+    background: #B8941F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Info Message */
+.info-message {
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #D4AF37;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #654321;
+    font-size: 0.95rem;
+}
+
+.info-message i {
+    color: #D4AF37;
+    font-size: 1.2rem;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid #D4AF37;
+}
+
+.btn-primary {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #654321;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Tinos', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #D4AF37;
+    color: #1C1C1C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: #B8941F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.btn-secondary {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #654321;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Tinos', serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #8B4513;
+    color: #F8F6F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background: #654321;
+    transform: translateY(-2px);
+}
+
+/* Back Button Container */
+.back-btn-container {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.back-btn-container .btn-secondary {
+    display: inline-flex;
+    flex: none;
+    width: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .selection-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+    }
+
+    .section-box {
+        padding: 1.5rem;
+    }
+
+    .selection-box {
+        padding: 1.5rem;
+    }
+
+    .selection-card {
+        padding: 1.5rem;
+    }
+
+    .selection-icon {
+        font-size: 3rem;
+    }
+
+    .selection-card-title {
+        font-size: 1.1rem;
+    }
+
+    .search-input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input-group .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .btn-search {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .selection-box,
+    .section-box {
+        padding: 1rem;
+    }
+
+    .selection-card {
+        padding: 1rem;
+    }
+
+    .selection-card-title {
+        font-size: 1rem;
+    }
+
+    .selection-icon {
+        font-size: 2.5rem;
+    }
+}

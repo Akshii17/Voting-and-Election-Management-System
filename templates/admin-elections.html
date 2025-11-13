@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Manage Elections</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-elections.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminName">Admin User</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin Portal</h3>
+            <p>System Management</p>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="/admin-dashboard" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="/admin-approvals" class="menu-item active">
+                <i class="fas fa-clipboard-check"></i> Manage Approvals
+            </a>
+            <a href="/admin-elections" class="menu-item">
+                <i class="fas fa-calendar-alt"></i> Manage Elections
+            </a>
+            <a href="/admin-results" class="menu-item">
+                <i class="fas fa-chart-line"></i> Manage Results
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Manage Elections</h1>
+                <p class="page-subtitle">Create and manage election schedules</p>
+            </div>
+
+            <!-- Golden Line -->
+            <div class="golden-line"></div>
+
+            <!-- Statistics Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalElections">4</div>
+                    <div class="stat-label">TOTAL ELECTIONS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="upcomingElections">2</div>
+                    <div class="stat-label">UPCOMING</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="ongoingElections">1</div>
+                    <div class="stat-label">ONGOING</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedElections">1</div>
+                    <div class="stat-label">COMPLETED</div>
+                </div>
+            </div>
+
+            <!-- Add New Election Button -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showAddElectionForm()">
+                    <i class="fas fa-plus-circle"></i> Add New Election
+                </button>
+            </div>
+
+            <!-- Elections List -->
+            <div class="elections-list" id="electionsList">
+                <!-- Elections will be populated here -->
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Add Election Modal -->
+    <div class="modal-overlay" id="addElectionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Election</h3>
+                <button class="modal-close" onclick="closeAddElectionModal()">&times;</button>
+            </div>
+            <form id="addElectionForm" onsubmit="submitAddElection(event)">
+                <div class="form-group">
+                    <label class="form-label">Election Title *</label>
+                    <input type="text" class="form-input" id="electionTitle" required placeholder="e.g., General Assembly Election 2026">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Election Type *</label>
+                        <select class="form-select" id="electionType" required>
+                            <option value="">Select Type</option>
+                            <option value="General">General Election</option>
+                            <option value="State">State Election</option>
+                            <option value="Local">Local Election</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Constituency *</label>
+                        <select class="form-select" id="electionConstituency" required>
+                            <option value="">Select Constituency</option>
+                            <option value="constituency1">Mumbai North - 1</option>
+                            <option value="constituency2">Mumbai South - 2</option>
+                            <option value="constituency3">Delhi Central - 3</option>
+                            <option value="constituency4">Bangalore East - 4</option>
+                            <option value="constituency5">Chennai South - 5</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Election Date *</label>
+                        <input type="date" class="form-input" id="electionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Voting Hours *</label>
+                        <input type="text" class="form-input" id="votingHours" placeholder="e.g., 08:00 AM - 06:00 PM" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" id="electionDescription" rows="3" placeholder="Enter election description"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i> Create Election
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="closeAddElectionModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Assign Poll Booth Modal -->
+    <div class="modal-overlay" id="assignBoothModal">
+        <div class="modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Assign Poll Booths</h3>
+                <button class="modal-close" onclick="closeAssignBoothModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="info-text">Assign polling booth locations to voters for: <strong id="selectedElectionName"></strong></p>
+                
+                <div class="booth-assignment-container">
+                    <table class="booth-table">
+                        <thead>
+                            <tr>
+                                <th>Voter ID</th>
+                                <th>Name</th>
+                                <th>Poll Booth</th>
+                            </tr>
+                        </thead>
+                        <tbody id="boothAssignmentBody">
+                            <!-- Booth assignments will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn-primary" onclick="saveBoothAssignments()">
+                        <i class="fas fa-save"></i> Save Assignments
+                    </button>
+                    <button class="btn-secondary" onclick="closeAssignBoothModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/admin-elections.js') }}"></script>
+</body>
+</html>

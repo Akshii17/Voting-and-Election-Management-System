@@ -1,0 +1,524 @@
+/* Elections specific styles */
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    color: #1C1C1C;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: #654321;
+    font-size: 1.1rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Elections Grid */
+.elections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.election-card {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.election-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: #D4AF37;
+}
+
+.election-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #D4AF37, #B8941F);
+}
+
+/* Election Card Header */
+.election-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.election-title {
+    color: #1C1C1C;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+}
+
+.election-type {
+    color: #654321;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.election-status {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid;
+}
+
+.status-upcoming {
+    background: #CCE5FF;
+    color: #004085;
+    border-color: #B8DAFF;
+}
+
+.status-ongoing {
+    background: #FFE5B4;
+    color: #856404;
+    border-color: #FFEAA7;
+}
+
+.status-completed {
+    background: #D1E7DD;
+    color: #0F5132;
+    border-color: #BADBCC;
+}
+
+.status-cancelled {
+    background: #F8D7DA;
+    color: #721C24;
+    border-color: #F5C2C7;
+}
+
+/* Election Card Content */
+.election-info {
+    margin-bottom: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.info-item i {
+    color: #D4AF37;
+    width: 20px;
+    margin-right: 0.75rem;
+    text-align: center;
+}
+
+.info-item .label {
+    color: #654321;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.info-item .value {
+    color: #1C1C1C;
+}
+
+/* Progress Bar */
+.election-progress {
+    margin-bottom: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.progress-text {
+    color: #654321;
+    font-weight: 600;
+}
+
+.progress-percentage {
+    color: #D4AF37;
+    font-weight: 700;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #D2B48C;
+    border: 1px solid #654321;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #D4AF37, #B8941F);
+    transition: width 0.3s ease;
+}
+
+/* Election Card Actions */
+.election-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.election-actions .btn {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    justify-content: center;
+}
+
+/* Stats Cards */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #D4AF37;
+}
+
+/* Large Modal for Election Details */
+.large-modal {
+    max-width: 900px;
+    width: 95%;
+    max-height: 85vh;
+}
+
+/* Modal Body */
+.modal-body {
+    padding: 0;
+}
+
+/* Election Details Content */
+.details-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: #1C1C1C;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #D4AF37;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.section-title i {
+    color: #D4AF37;
+}
+
+/* Tabs for Election Details */
+.details-tabs {
+    display: flex;
+    border-bottom: 2px solid #D4AF37;
+    margin-bottom: 1.5rem;
+    gap: 0;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    color: #654321;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    font-family: 'Tinos', serif;
+}
+
+.tab-button.active,
+.tab-button:hover {
+    color: #1C1C1C;
+    border-bottom-color: #D4AF37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Voter List in Details */
+.voter-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.constituency-summary {
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid #D4AF37;
+    padding: 1rem;
+    text-align: center;
+}
+
+.constituency-name {
+    color: #1C1C1C;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.voter-count {
+    color: #D4AF37;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Polling Booths */
+.booth-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.booth-card {
+    background: rgba(139, 69, 19, 0.05);
+    border: 1px solid #654321;
+    padding: 1rem;
+}
+
+.booth-name {
+    color: #1C1C1C;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.booth-address {
+    color: #654321;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.booth-capacity {
+    color: #D4AF37;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Candidates in Election Details */
+.candidate-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.candidate-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(212, 175, 55, 0.03);
+    border: 1px solid #D4AF37;
+}
+
+.candidate-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #D4AF37;
+}
+
+.candidate-info {
+    flex: 1;
+}
+
+.candidate-name {
+    color: #1C1C1C;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.candidate-party {
+    color: #654321;
+    font-size: 0.9rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #654321;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #D4AF37;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state h3 {
+    margin-bottom: 0.5rem;
+    color: #1C1C1C;
+}
+
+/* Loading State */
+.loading-elections {
+    text-align: center;
+    padding: 3rem;
+    color: #654321;
+}
+
+.loading-elections .spinner {
+    margin: 0 auto 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .elections-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .election-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .election-actions {
+        flex-direction: column;
+    }
+    
+    .election-actions .btn {
+        flex: none;
+    }
+    
+    .details-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid #D2B48C;
+        border-left: 3px solid transparent;
+    }
+    
+    .tab-button.active,
+    .tab-button:hover {
+        border-bottom-color: #D2B48C;
+        border-left-color: #D4AF37;
+    }
+    
+    .voter-summary,
+    .booth-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .candidate-item {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .election-card {
+        padding: 1rem;
+    }
+    
+    .election-title {
+        font-size: 1.1rem;
+    }
+    
+    .large-modal {
+        padding: 1rem;
+        width: 95%;
+    }
+    
+    .tab-button {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .sidebar,
+    .action-buttons,
+    .election-actions {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 1rem;
+    }
+    
+    .elections-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .election-card {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+    }
+    
+    .election-card::before {
+        background: #000;
+    }
+}

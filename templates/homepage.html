@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="golden-line"></div>
+                <h1 class="welcome-title">Welcome to VoteSecure</h1>
+                <p class="welcome-subtitle">Comprehensive Election Management System</p>
+                <div class="golden-line"></div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCandidates">23</span>
+                    <span class="stat-label">Total Candidates</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="upcomingElections">3</span>
+                    <span class="stat-label">Upcoming Elections</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completedElections">12</span>
+                    <span class="stat-label">Completed Elections</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    <div class="actions-grid">
+                        <a href="/voter" class="action-card">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>Register Voter</h3>
+                            <p>Add new voters to the system</p>
+                        </a>
+                        <a href="/candidate" class="action-card">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Register Candidate</h3>
+                            <p>Add candidates for elections</p>
+                        </a>
+                        <a href="/elections" class="action-card">
+                            <i class="fas fa-calendar-plus"></i>
+                            <h3>View Elections</h3>
+                            <p>Manage upcoming elections</p>
+                        </a>
+                        <a href="/results" class="action-card">
+                            <i class="fas fa-poll"></i>
+                            <h3>View Results</h3>
+                            <p>Check election outcomes</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voting Guidelines -->
+            <div class="guidelines-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Voting Guidelines & System Usage</h2>
+                        <p class="card-subtitle">Essential information for fair elections</p>
+                    </div>
+                    
+                    <div class="guidelines-content">
+                        <div class="guideline-category">
+                            <h3><i class="fas fa-vote-yea"></i> How to Vote</h3>
+                            <ul>
+                                <li><strong>Eligibility Check:</strong> Ensure you are registered as a voter and your details are verified</li>
+                                <li><strong>Identification:</strong> Carry valid government-issued photo ID (Aadhaar, Voter ID, Passport, etc.)</li>
+                                <li><strong>Polling Station:</strong> Visit your assigned polling booth on election day during designated hours</li>
+                                <li><strong>Voting Process:</strong> Follow the Electronic Voting Machine (EVM) instructions carefully</li>
+                                <li><strong>Secrecy:</strong> Your vote is secret - do not reveal your choice to anyone</li>
+                                <li><strong>Single Vote:</strong> You can vote only once per election. Multiple voting is illegal</li>
+                            </ul>
+                        </div>
+
+                        <div class="guideline-category">
+                            <h3><i class="fas fa-user-check"></i> Voter Registration Process</h3>
+                            <ul>
+                                <li><strong>Age Requirement:</strong> Must be 18 years or above on the qualifying date</li>
+                                <li><strong>Residency:</strong> Must be a resident of the constituency for at least 6 months</li>
+                                <li><strong>Documents Required:</strong> Proof of age, address, and identity</li>
+                                <li><strong>Application:</strong> Fill the voter registration form completely and accurately</li>
+                                <li><strong>Verification:</strong> Your application will be verified by election officials</li>
+                                <li><strong>Approval:</strong> Once approved, you'll receive your Voter ID card</li>
+                            </ul>
+                        </div>
+
+                        <div class="guideline-category">
+                            <h3><i class="fas fa-users-cog"></i> Candidate Registration</h3>
+                            <ul>
+                                <li><strong>Eligibility:</strong> Must meet age and citizenship requirements for the specific office</li>
+                                <li><strong>Nomination:</strong> Submit nomination papers with required documents</li>
+                                <li><strong>Deposit:</strong> Pay the security deposit as per election commission rules</li>
+                                <li><strong>Party Affiliation:</strong> Declare party membership or independent status</li>
+                                <li><strong>Criminal Records:</strong> Declare any pending criminal cases or convictions</li>
+                                <li><strong>Assets Declaration:</strong> Submit affidavit of assets and liabilities</li>
+                            </ul>
+                        </div>
+
+                        <div class="guideline-category">
+                            <h3><i class="fas fa-shield-alt"></i> Election Security & Fair Play</h3>
+                            <ul>
+                                <li><strong>No Inducement:</strong> Buying or selling votes is strictly prohibited</li>
+                                <li><strong>Campaign Rules:</strong> Follow model code of conduct during campaign period</li>
+                                <li><strong>Polling Agents:</strong> Authorized representatives can observe the voting process</li>
+                                <li><strong>Complaints:</strong> Report any irregularities to election officials immediately</li>
+                                <li><strong>Transparency:</strong> All processes are monitored by election commission</li>
+                                <li><strong>VVPAT:</strong> Voter Verified Paper Audit Trail ensures vote verification</li>
+                            </ul>
+                        </div>
+
+                        <div class="guideline-category">
+                            <h3><i class="fas fa-cogs"></i> System Usage Guidelines</h3>
+                            <ul>
+                                <li><strong>Data Accuracy:</strong> Ensure all information entered is correct and up-to-date</li>
+                                <li><strong>Document Upload:</strong> Submit clear, legible copies of required documents</li>
+                                <li><strong>Status Tracking:</strong> Check application status regularly for updates</li>
+                                <li><strong>Corrections:</strong> Contact election office for any corrections needed</li>
+                                <li><strong>Deadlines:</strong> Submit applications before the deadline to avoid rejection</li>
+                                <li><strong>Help Desk:</strong> Contact support for technical assistance or queries</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/homepage.js') }}"></script>
+</body>
+</html>

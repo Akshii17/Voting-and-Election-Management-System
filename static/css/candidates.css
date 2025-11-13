@@ -1,0 +1,675 @@
+/* Know Your Candidate Specific Styles */
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    color: #1C1C1C;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: #654321;
+    font-size: 1.1rem;
+}
+
+/* Filter Section */
+.filter-section {
+    background: rgba(212, 175, 55, 0.05);
+    border: 2px solid #D4AF37;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.filter-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+/* View Toggle */
+.view-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 2rem;
+    border: 2px solid #654321;
+    width: fit-content;
+}
+
+.view-btn {
+    background: #F8F6F0;
+    color: #654321;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Tinos', serif;
+}
+
+.view-btn:not(:last-child) {
+    border-right: 2px solid #654321;
+}
+
+.view-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+}
+
+.view-btn.active {
+    background: #D4AF37;
+    color: #1C1C1C;
+}
+
+/* Candidates Grid View */
+.candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.candidates-grid.list-view {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Candidate Card - Grid View */
+.candidate-card {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.candidate-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: #D4AF37;
+}
+
+.candidate-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #D4AF37, #B8941F);
+}
+
+/* Candidate Header */
+.candidate-header {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.candidate-photo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #D4AF37, #B8941F);
+    border: 2px solid #654321;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1C1C1C;
+    font-size: 2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.candidate-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.candidate-basic-info {
+    flex: 1;
+}
+
+.candidate-name {
+    color: #1C1C1C;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+}
+
+.candidate-party {
+    color: #654321;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.candidate-constituency {
+    color: #8B4513;
+    font-size: 0.9rem;
+}
+
+/* Status Badge */
+.status-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid;
+}
+
+.status-approved {
+    background: #D1E7DD;
+    color: #0F5132;
+    border-color: #BADBCC;
+}
+
+.status-pending {
+    background: #FFF3CD;
+    color: #856404;
+    border-color: #FFE69C;
+}
+
+.status-rejected {
+    background: #F8D7DA;
+    color: #721C24;
+    border-color: #F5C2C7;
+}
+
+/* Candidate Info Section */
+.candidate-info-section {
+    margin: 1rem 0;
+    padding-top: 1rem;
+    border-top: 1px solid #D2B48C;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.info-row i {
+    color: #D4AF37;
+    width: 20px;
+    margin-right: 0.75rem;
+    margin-top: 0.2rem;
+    text-align: center;
+}
+
+.info-label {
+    color: #654321;
+    font-weight: 600;
+    min-width: 100px;
+}
+
+.info-value {
+    color: #1C1C1C;
+    flex: 1;
+}
+
+/* Quick Stats in Card */
+.candidate-quick-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.quick-stat {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid #D4AF37;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+.quick-stat-value {
+    color: #D4AF37;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: block;
+}
+
+.quick-stat-label {
+    color: #654321;
+    font-size: 0.8rem;
+}
+
+/* Warning Indicators */
+.warning-indicator {
+    background: rgba(139, 0, 0, 0.1);
+    border: 1px solid #8B0000;
+    padding: 0.5rem;
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.warning-indicator i {
+    color: #8B0000;
+}
+
+.warning-indicator span {
+    color: #8B0000;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Candidate Actions */
+.candidate-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #D2B48C;
+}
+
+.candidate-actions .btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 0.5rem;
+}
+
+/* List View Styles */
+.candidates-grid.list-view .candidate-card {
+    padding: 1rem;
+}
+
+.candidates-grid.list-view .candidate-header {
+    flex-direction: row;
+    align-items: center;
+}
+
+.candidates-grid.list-view .candidate-photo {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+}
+
+.candidates-grid.list-view .candidate-info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.candidates-grid.list-view .candidate-quick-stats {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.candidates-grid.list-view .status-badge {
+    position: static;
+    margin-left: auto;
+}
+
+/* Modal Content for Candidate Details */
+.candidate-details-container {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.details-header {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(212, 175, 55, 0.05);
+    border: 2px solid #D4AF37;
+}
+
+.details-photo {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #D4AF37, #B8941F);
+    border: 3px solid #654321;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1C1C1C;
+    font-size: 3rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.details-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-basic {
+    flex: 1;
+}
+
+.details-name {
+    color: #1C1C1C;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.details-party {
+    color: #654321;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.details-election {
+    color: #8B4513;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Details Sections */
+.details-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: #1C1C1C;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #D4AF37;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.section-title i {
+    color: #D4AF37;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.detail-item {
+    background: rgba(139, 69, 19, 0.03);
+    border: 1px solid #D2B48C;
+    padding: 1rem;
+}
+
+.detail-label {
+    color: #654321;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.detail-value {
+    color: #1C1C1C;
+    font-size: 1rem;
+}
+
+/* Criminal Records */
+.criminal-record-item {
+    background: rgba(139, 0, 0, 0.05);
+    border: 1px solid #8B0000;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.record-case {
+    color: #8B0000;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.record-details {
+    color: #1C1C1C;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Assets Table */
+.assets-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.assets-table th,
+.assets-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border: 1px solid #654321;
+}
+
+.assets-table th {
+    background: #D4AF37;
+    color: #1C1C1C;
+    font-weight: 700;
+}
+
+.assets-table td {
+    background: #F8F6F0;
+    color: #1C1C1C;
+}
+
+.assets-table tr:nth-child(even) td {
+    background: rgba(212, 175, 55, 0.05);
+}
+
+/* Education Timeline */
+.education-timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1rem;
+}
+
+.education-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #D4AF37;
+}
+
+.education-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.education-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 0.25rem;
+    width: 12px;
+    height: 12px;
+    background: #D4AF37;
+    border: 2px solid #654321;
+}
+
+.education-degree {
+    color: #1C1C1C;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.education-institution {
+    color: #654321;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.education-year {
+    color: #8B4513;
+    font-size: 0.85rem;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #654321;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #D4AF37;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state h3 {
+    color: #1C1C1C;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+    
+    .filter-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-actions {
+        flex-direction: column;
+    }
+    
+    .filter-actions .btn {
+        width: 100%;
+    }
+    
+    .view-toggle {
+        width: 100%;
+    }
+    
+    .view-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .candidates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .candidate-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .status-badge {
+        position: static;
+        margin-top: 0.5rem;
+        width: fit-content;
+    }
+    
+    .candidate-quick-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .candidate-actions {
+        flex-direction: column;
+    }
+    
+    .details-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .details-name {
+        font-size: 1.5rem;
+    }
+    
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .assets-table {
+        font-size: 0.85rem;
+    }
+    
+    .assets-table th,
+    .assets-table td {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .candidate-card {
+        padding: 1rem;
+    }
+    
+    .candidate-photo {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .candidate-name {
+        font-size: 1.1rem;
+    }
+    
+    .details-photo {
+        width: 120px;
+        height: 120px;
+        font-size: 2.5rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .sidebar,
+    .filter-section,
+    .view-toggle,
+    .candidate-actions,
+    .modal-close {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+    }
+    
+    .candidates-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .candidate-card {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+    }
+}

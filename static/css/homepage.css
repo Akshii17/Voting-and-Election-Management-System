@@ -1,0 +1,283 @@
+/* Homepage specific styles */
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.welcome-title {
+    color: #1C1C1C;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.welcome-subtitle {
+    color: #654321;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+/* Quick Actions */
+.quick-actions-section {
+    margin-bottom: 3rem;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.action-card {
+    background: #F8F6F0;
+    border: 2px solid #654321;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: #1C1C1C;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: #D4AF37;
+}
+
+.action-card i {
+    font-size: 3rem;
+    color: #D4AF37;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.action-card h3 {
+    color: #1C1C1C;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.action-card p {
+    color: #654321;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Guidelines Section */
+.guidelines-section {
+    margin-bottom: 3rem;
+}
+
+.guidelines-content {
+    display: grid;
+    gap: 2rem;
+}
+
+.guideline-category {
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid #D4AF37;
+    padding: 1.5rem;
+    border-radius: 0;
+}
+
+.guideline-category h3 {
+    color: #1C1C1C;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.guideline-category h3 i {
+    color: #D4AF37;
+    font-size: 1.1rem;
+}
+
+.guideline-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.guideline-category li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    color: #1C1C1C;
+    line-height: 1.6;
+}
+
+.guideline-category li:last-child {
+    border-bottom: none;
+}
+
+.guideline-category li strong {
+    color: #654321;
+    font-weight: 700;
+}
+
+/* Recent Activity */
+.recent-activity-section {
+    margin-bottom: 2rem;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(139, 69, 19, 0.03);
+    border: 1px solid #D2B48C;
+    transition: all 0.3s ease;
+}
+
+.activity-item:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: #D4AF37;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #F8F6F0;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.activity-icon.approved {
+    background: #28a745;
+}
+
+.activity-icon.pending {
+    background: #ffc107;
+}
+
+.activity-icon.rejected {
+    background: #dc3545;
+}
+
+.activity-icon.info {
+    background: #17a2b8;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-content h4 {
+    color: #1C1C1C;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.activity-content p {
+    color: #654321;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.activity-time {
+    color: #8B4513;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-title {
+        font-size: 2rem;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1rem;
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-card {
+        padding: 1.5rem;
+    }
+    
+    .action-card i {
+        font-size: 2.5rem;
+    }
+    
+    .guideline-category {
+        padding: 1rem;
+    }
+    
+    .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    
+    .activity-icon {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-title {
+        font-size: 1.75rem;
+    }
+    
+    .guideline-category h3 {
+        font-size: 1.1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .action-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .action-card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .sidebar,
+    .quick-actions-section {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+        padding: 1rem;
+    }
+    
+    .guidelines-section {
+        page-break-inside: avoid;
+    }
+    
+    .guideline-category {
+        page-break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSecure - Candidate Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/candidate.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>VoteSecure</h1>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Voter</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3>Voter Portal</h3>
+        <p>Election Management</p>
+    </div>
+    <nav class="sidebar-menu">
+        <a href="/homepage" class="menu-item active">
+            <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a href="/voter" class="menu-item">
+            <i class="fas fa-users"></i> Voter Registration
+        </a>
+        <a href="/candidate" class="menu-item">
+            <i class="fas fa-user-tie"></i> Candidate Registration
+        </a>
+        <a href="/elections" class="menu-item">
+            <i class="fas fa-calendar-check"></i> Upcoming Elections
+        </a>
+        <a href="/candidates" class="menu-item">
+            <i class="fas fa-id-card"></i> Know Your Candidate
+        </a>
+        <a href="/results" class="menu-item">
+            <i class="fas fa-chart-bar"></i> Results
+        </a>
+    </nav>
+</div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Header Section -->
+            <div class="page-header">
+                <div class="golden-line"></div>
+                <h1 class="page-title">Candidate Registration</h1>
+                <p class="page-subtitle">Register new candidates for election</p>
+                <div class="golden-line"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showRegistrationForm()">
+                    <i class="fas fa-user-plus"></i> Register New Candidate
+                </button>
+            </div>
+
+
+            <!-- Registration Form -->
+            <div class="card registration-form-section" id="registrationForm">
+                <div class="card-header">
+                    <h2 class="card-title">Candidate Registration Form</h2>
+                    <p class="card-subtitle">Register candidate for upcoming elections</p>
+                </div>
+                
+                <form id="candidateForm" onsubmit="submitCandidateForm(event)">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-user"></i> Personal Information
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="age">Age *</label>
+                                <input type="number" id="age" name="age" class="form-input" min="25" max="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="gender">Gender *</label>
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phoneNumber">Phone Number *</label>
+                                <input type="tel" id="phoneNumber" name="phoneNumber" class="form-input" 
+                                       pattern="[0-9]{10}" title="10-digit phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="address">Complete Address *</label>
+                            <textarea id="address" name="address" class="form-textarea" rows="3" 
+                                      placeholder="House/Flat No., Street, Area, City, State - PIN Code" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Election Details -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-vote-yea"></i> Election Details
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="electionName">Election Name *</label>
+                                <select id="electionName" name="electionName" class="form-select" required>
+                                    <option value="">Select Election</option>
+                                    <option value="municipal-2025">Municipal Corporation Election 2025</option>
+                                    <option value="state-assembly-2025">State Assembly Election 2025</option>
+                                    <option value="lok-sabha-2025">Lok Sabha Election 2025</option>
+                                    <option value="zilla-panchayat-2025">Zilla Panchayat Election 2025</option>
+                                    <option value="ward-committee-2025">Ward Committee Election 2025</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="constituency">Constituency *</label>
+                                <select id="constituency" name="constituency" class="form-select" required>
+                                    <option value="">Select Constituency</option>
+                                    <option value="constituency1">Mumbai North - 1</option>
+                                    <option value="constituency2">Mumbai South - 2</option>
+                                    <option value="constituency3">Delhi Central - 3</option>
+                                    <option value="constituency4">Bangalore East - 4</option>
+                                    <option value="constituency5">Chennai South - 5</option>
+                                    <option value="constituency6">Kolkata North - 6</option>
+                                    <option value="constituency7">Hyderabad West - 7</option>
+                                    <option value="constituency8">Pune Central - 8</option>
+                                    <option value="constituency9">Ahmedabad East - 9</option>
+                                    <option value="constituency10">Jaipur North - 10</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="party">Political Party *</label>
+                                <select id="party" name="party" class="form-select" required>
+                                    <option value="">Select Party</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="bjp">Bharatiya Janata Party (BJP)</option>
+                                    <option value="inc">Indian National Congress (INC)</option>
+                                    <option value="aap">Aam Aadmi Party (AAP)</option>
+                                    <option value="sp">Samajwadi Party (SP)</option>
+                                    <option value="bsp">Bahujan Samaj Party (BSP)</option>
+                                    <option value="aitc">All India Trinamool Congress (AITC)</option>
+                                    <option value="dmk">Dravida Munnetra Kazhagam (DMK)</option>
+                                    <option value="aiadmk">All India Anna Dravida Munnetra Kazhagam (AIADMK)</option>
+                                    <option value="shiv-sena">Shiv Sena</option>
+                                    <option value="ncp">Nationalist Congress Party (NCP)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="position">Position/Office *</label>
+                                <select id="position" name="position" class="form-select" required>
+                                    <option value="">Select Position</option>
+                                    <option value="mp">Member of Parliament (MP)</option>
+                                    <option value="mla">Member of Legislative Assembly (MLA)</option>
+                                    <option value="mayor">Mayor</option>
+                                    <option value="corporator">Corporator</option>
+                                    <option value="councillor">Councillor</option>
+                                    <option value="sarpanch">Sarpanch</option>
+                                    <option value="ward-member">Ward Member</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate Profile -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-id-card"></i> Candidate Profile
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="description">Candidate Description/Bio *</label>
+                            <textarea id="description" name="description" class="form-textarea" rows="5" 
+                                      placeholder="Brief description of candidate's background, qualifications, and political experience..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="education">Educational Qualification *</label>
+                                <input type="text" id="education" name="education" class="form-input" 
+                                       placeholder="e.g., BA, MBA, PhD in Political Science" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="profession">Profession *</label>
+                                <input type="text" id="profession" name="profession" class="form-input" 
+                                       placeholder="e.g., Lawyer, Teacher, Business Owner" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="experience">Political Experience (Years)</label>
+                                <input type="number" id="experience" name="experience" class="form-input" 
+                                       min="0" max="50" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="criminalCases">Criminal Cases (if any)</label>
+                                <select id="criminalCases" name="criminalCases" class="form-select">
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="criminalDetailsGroup" style="display: none;">
+                            <label class="form-label" for="criminalDetails">Criminal Case Details</label>
+                            <textarea id="criminalDetails" name="criminalDetails" class="form-textarea" rows="3" 
+                                      placeholder="Provide details of any pending or resolved criminal cases..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-upload"></i> Document Upload
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="candidatePhoto">Candidate Photo *</label>
+                            <input type="file" id="candidatePhoto" name="candidatePhoto" class="form-input" 
+                                   accept=".jpg,.jpeg,.png" required>
+                            <small style="color: #654321; font-size: 0.85rem;">
+                                Upload a recent passport-size photograph (JPG, PNG - Max 2MB)
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="documents">Supporting Documents *</label>
+                            <input type="file" id="documents" name="documents" class="form-input" 
+                                   accept=".pdf,.jpg,.jpeg,.png" multiple required>
+                            <small style="color: #654321; font-size: 0.85rem;">
+                                Upload: ID Proof, Address Proof, Educational Certificates, Affidavit, NOC from Party (PDF, JPG, PNG - Max 5MB each)
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="manifesto">Election Manifesto</label>
+                            <input type="file" id="manifesto" name="manifesto" class="form-input" 
+                                   accept=".pdf,.doc,.docx">
+                            <small style="color: #654321; font-size: 0.85rem;">
+                                Upload candidate's election manifesto (PDF, DOC, DOCX - Max 10MB)
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Conditions -->
+                    <div class="form-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+                            <label for="termsAccepted" class="checkbox-label">
+                                I hereby declare that all information provided is true and correct. I agree to abide by the 
+                                <a href="#" class="terms-link">Election Commission guidelines</a> and 
+                                <a href="#" class="terms-link">Model Code of Conduct</a>.
+                            </label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consentGiven" name="consentGiven" required>
+                            <label for="consentGiven" class="checkbox-label">
+                                I consent to the publication of my profile and information on the VoteSecure platform 
+                                for public viewing by voters.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Register Candidate
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="resetForm()">
+                            <i class="fas fa-undo"></i> Reset Form
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="hideRegistrationForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/candidate.js') }}"></script>
+</body>
+</html>
